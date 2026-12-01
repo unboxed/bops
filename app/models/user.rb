@@ -25,6 +25,7 @@ class User < ApplicationRecord
   has_many :audits, dependent: :nullify
   has_many :comments, dependent: :nullify
   belongs_to :local_authority, optional: true
+  has_many :enforcement_activities, dependent: :nullify
 
   before_create :generate_otp_secret
 
