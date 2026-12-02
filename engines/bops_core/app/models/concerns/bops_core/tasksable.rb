@@ -3,9 +3,11 @@
 module BopsCore
   module Tasksable
     def form_for(slug)
-      const_get("#{slug.underscore}_form".camelcase)
-    rescue NameError
-      nil
+      classname = "#{slug.underscore}_form".camelcase
+
+      return nil unless classname.to_sym.in?(constants)
+
+      const_get(classname)
     end
 
     def templates_prefix
