@@ -158,6 +158,10 @@ en:
             failure: Failed to remove interested party
             success: Successfully removed interested party
           success: Successfully marked task as complete
+        add-investigation-activity:
+          add_activity:
+            failure: Failed to record activity
+            success: Successfully recorded activity
         assign-user:
           success: Case was successfully assigned
         check-constraints:
@@ -208,5 +212,12 @@ en:
         start-investigation:
           failure: Unable to start investigation
           success: Investigation successfully started and complainant notified
+        view-investigation-activities:
+          edit_activity:
+            failure: Failed to update activity
+            success: Successfully updated activity
+          remove_activity:
+            failure: Failed to remove activity
+            success: Successfully removed activity
     updated_panel_component:
       no_planning_applications: No enforcement cases

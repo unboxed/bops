@@ -1,0 +1,6 @@
+<%= render @enforcement, task: @task %>
+
+<%= form_with model: @form, url: @task.url do |form| %>
+  <%= form.hidden_field :activity_id, value: @form.activity.id %>
+  <%= render "bops_enforcements/#{@form.partial_path}/form", form:, action: :edit_activity %>
+<% end %>
