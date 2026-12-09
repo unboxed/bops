@@ -7,6 +7,7 @@ class Enforcement::Activity < ApplicationRecord
   belongs_to :user, optional: true
   has_rich_text :details
 
+  validates :other_category, presence: true, if: -> { category == "other" }
   validates :activity_date, presence: true, date: {on_or_before: :current}
 
   CATEGORIES = %i[
