@@ -1,32 +1,43 @@
 <%= render @enforcement, task: @task %>
 
-<% @form.activities.each do |activity| %>
-  <%= tag.div id: dom_id(activity), class: "grey-border-box" do %>
-    <div class="display-flex">
-      <%= tag.time datetime: activity.activity_date.rfc3339, class: "govuk-body" do %>
-        <%= activity.activity_date.to_date.to_fs %>
+<% if @form.activities.any? %>
+  <% @form.activities.each do |activity| %>
+    <%= tag.div id: dom_id(activity), class: "grey-border-box" do %>
+      <div class="display-flex">
+        <%= tag.time datetime: activity.activity_date.rfc3339, class: "govuk-body" do %>
+          <%= activity.activity_date.to_date.to_fs %>
+        <% end %>
+      </div>
+
+      <h2>
+        <%= activity.category == "other" ? activity.other_category : activity.category.humanize %>
+      </h2>
+
+      <h3><%= activity.title %></h3>
+
+      <% if activity.user %>
+        <p>Submitted by <%= activity.user %></p>
       <% end %>
-    </div>
 
-    <h2>
-      <%= activity.category == "other" ? activity.other_category : activity.category.humanize %>
-    </h2>
+      <p><strong>Details:</strong></p>
+      <%= activity.details %>
 
-    <h3><%= activity.title %></h3>
-
-    <% if activity.user %>
-      <p>Submitted by <%= activity.user %></p>
+      <div>
+        <%= form_with model: @form, url: @task.component_url(activity), method: :delete do |form| %>
+          <%= form.hidden_field :activity_id, value: activity.id %>
+          <%= govuk_link_to "Edit", @task.edit_component_url(activity) %>
+          <%= form.govuk_task_button "Remove", class: "button-as-link", action: :remove_activity, style: "bottom: -3px" %>
+        <% end %>
+      </div>
     <% end %>
+  <% end %>
+<% else %>
+  <%= tag.div class: "grey-border-box" do %>
+    <p><strong>There are no investigation activities yet</strong></p>
 
-    <p><strong>Details:</strong></p>
-    <%= activity.details %>
-
-    <div>
-      <%= form_with model: @form, url: @task.component_url(activity), method: :delete do |form| %>
-        <%= form.hidden_field :activity_id, value: activity.id %>
-        <%= govuk_link_to "Edit", @task.edit_component_url(activity) %>
-        <%= form.govuk_task_button "Remove", class: "button-as-link", action: :remove_activity, style: "bottom: -3px" %>
-      <% end %>
-    </div>
+    <p>
+      <%= govuk_link_to "Add new investigation activity", task_path(@enforcement, "investigate-and-decide/investigation-actions/add-investigation-activity") %>
+      to this case.
+    </p>
   <% end %>
 <% end %>
