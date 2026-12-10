@@ -1,0 +1,5 @@
+<%= render @enforcement, task: @task %>
+
+<%= form_with model: @form, url: @task.url do |form| %>
+  <%= render "form", form:, action: :add_activity %>
+<% end %>

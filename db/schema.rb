@@ -12,7 +12,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_19_153043) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_09_173633) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "btree_gin"
   enable_extension "pg_catalog.plpgsql"
@@ -509,9 +509,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_19_153043) do
     t.datetime "created_at", null: false
     t.string "details"
     t.bigint "enforcement_id"
+    t.string "other_category"
     t.string "title"
     t.datetime "updated_at", null: false
+    t.bigint "user_id"
     t.index ["enforcement_id"], name: "ix_enforcement_activities_on_enforcement_id"
+    t.index ["user_id"], name: "ix_enforcement_activities_on_user_id"
   end
 
   create_table "enforcement_complainants", force: :cascade do |t|
@@ -1674,6 +1677,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_19_153043) do
   add_foreign_key "documents", "site_visits"
   add_foreign_key "documents", "submissions"
   add_foreign_key "documents", "users"
+  add_foreign_key "enforcement_activities", "users"
   add_foreign_key "enforcement_interested_parties", "enforcements"
   add_foreign_key "evidence_groups", "immunity_details"
   add_foreign_key "fee_calculations", "planning_applications"
