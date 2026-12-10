@@ -689,3 +689,20 @@ body {
 .max-width-30 {
   max-width: 30vw;
 }
+
+.divided-inline-list {
+  list-style-type: none;
+  display: flex;
+  padding: 0;
+  height: 1em;
+
+  li {
+    line-height: 1;
+    padding-right: 1ex;
+  }
+
+  li + li {
+    border-left: 1px solid;
+    padding-left: 1ex;
+  }
+}

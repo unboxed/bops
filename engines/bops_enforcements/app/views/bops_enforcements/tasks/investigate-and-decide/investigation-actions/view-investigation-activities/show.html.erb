@@ -25,8 +25,16 @@
       <div>
         <%= form_with model: @form, url: @task.component_url(activity), method: :delete do |form| %>
           <%= form.hidden_field :activity_id, value: activity.id %>
-          <%= govuk_link_to "Edit", @task.edit_component_url(activity) %>
-          <%= form.govuk_task_button "Remove", class: "button-as-link", action: :remove_activity, style: "bottom: -3px" %>
+
+          <ul class="divided-inline-list">
+            <li>
+              <%= govuk_link_to "Edit", @task.edit_component_url(activity) %>
+            </li>
+
+            <li>
+              <%= form.govuk_task_button "Remove", class: "button-as-link", action: :remove_activity %>
+            </li>
+          </ul>
         <% end %>
       </div>
     <% end %>
