@@ -16,7 +16,9 @@
       <h2><%= activity.title %></h2>
 
       <% if activity.user %>
-        <p>Submitted by <%= activity.user %></p>
+        <p class="govuk-hint">
+          <small>Submitted by <%= activity.user.name %></small>
+        </p>
       <% end %>
 
       <p><strong>Details:</strong></p>
