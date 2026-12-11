@@ -19,7 +19,7 @@ module BopsEnforcements
       private
 
       def add_activity
-        enforcement.activities.create!(**attributes)
+        enforcement.activities.create!(user: Current.user, **attributes)
       end
     end
   end
