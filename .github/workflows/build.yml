@@ -96,7 +96,6 @@ jobs:
       include: "${{matrix.specs.module || 'spec'}}/${{matrix.specs.directories || matrix.specs.group}}/${{matrix.specs.pattern || '**/*_spec.rb'}}"
       want-pdf: "${{ !!matrix.specs.want_pdf }}"
       additional_spec_opts: "${{ matrix.specs.additional_spec_opts }}"
-    secrets: inherit
 
   docker-dnsmasq:
     uses: ./.github/workflows/testing.yml
@@ -105,7 +104,6 @@ jobs:
       test-runner: "docker"
       dockerfile: docker/dnsmasq/Dockerfile
       context: docker/dnsmasq
-    secrets: inherit
 
   docker-postgis:
     uses: ./.github/workflows/testing.yml
@@ -114,7 +112,6 @@ jobs:
       test-runner: "docker"
       dockerfile: docker/postgis/Dockerfile
       context: docker/postgis
-    secrets: inherit
 
   docker-ruby:
     uses: ./.github/workflows/testing.yml
@@ -123,7 +120,6 @@ jobs:
       test-runner: "docker"
       dockerfile: docker/ruby/Dockerfile
       context: docker/ruby
-    secrets: inherit
 
   docker-prod:
     uses: ./.github/workflows/testing.yml
@@ -131,4 +127,3 @@ jobs:
       name: "all"
       test-runner: "docker"
       dockerfile: Dockerfile.production
-    secrets: inherit
